@@ -1,0 +1,6 @@
+gemini.md
+node_modules
+.env
+npm-debug.log
+systeminfo.txt
+data/*

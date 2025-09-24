@@ -1,0 +1,46 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/app/src
+    depends_on:
+      - qdrant
+      - postgres
+      - ollama-general
+    env_file:
+      - .env
+  qdrant:
+    image: qdrant/qdrant:v1.9.2
+    ports:
+      - "6333:6333"
+    volumes:
+      - ./data/qdrant_storage:/qdrant/storage
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: rag_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/postgres_data:/var/lib/postgresql/data
+  n8n:
+    image: n8nio/n8n:1.111.1
+    ports:
+      - "5678:5678"
+    volumes:
+      - ./data/n8n_data:/home/node/.n8n
+  ollama-general:
+    build:
+      context: .
+      dockerfile: Dockerfile.ollama-general
+    entrypoint: /bin/bash
+    command: /app/start-ollama-general.sh
+    ports:
+      - "11434:11434"
+    volumes:
+      - ./start-ollama-general.sh:/app/start-ollama-general.sh
+      - ./data/ollama_data:/root/.ollama

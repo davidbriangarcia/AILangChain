@@ -1,0 +1,5 @@
+FROM ollama/ollama:0.9.6
+
+COPY start-ollama-embeddings.sh /app/start-ollama-embeddings.sh
+
+RUN chmod +x /app/start-ollama-embeddings.sh

@@ -1,0 +1,5 @@
+FROM ollama/ollama:0.9.6
+
+COPY start-ollama-chat.sh /app/start-ollama-chat.sh
+
+RUN chmod +x /app/start-ollama-chat.sh

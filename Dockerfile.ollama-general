@@ -1,5 +1,0 @@
-FROM ollama/ollama:0.9.6
-
-COPY start-ollama-general.sh /app/start-ollama-general.sh
-
-RUN chmod +x /app/start-ollama-general.sh

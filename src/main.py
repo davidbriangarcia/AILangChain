@@ -8,7 +8,7 @@ from qdrant_client import QdrantClient
 from langchain_qdrant import QdrantVectorStore
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.output_parsers import StrOutputParser
-from langchain_community.embeddings import OllamaEmbeddings
+from langchain_ollama import OllamaEmbeddings
 
 load_dotenv()
 
@@ -16,7 +16,7 @@ load_dotenv()
 prompt = ChatPromptTemplate.from_template("tell me a joke about {topic}")
 
 # 2. Create model
-model = ChatOllama(model="gemma3:1b", base_url="http://ollama-general:11434")
+model = ChatOllama(model="gemma3:1b", base_url="http://ollama-chat:11434")
 
 # 3. Create chain
 chain = prompt | model
@@ -33,7 +33,7 @@ app = FastAPI(
 qdrant_client = QdrantClient(host="qdrant", port=6333)
 
 # Create embedding function
-embeddings = OllamaEmbeddings(model="gemma3:1b", base_url="http://ollama-general:11434")
+embeddings = OllamaEmbeddings(model="embeddinggemma:300m", base_url="http://ollama-embeddings:11435")
 
 # Create Qdrant vector store
 vectorstore = QdrantVectorStore(client=qdrant_client, collection_name="my_documents", embeddings=embeddings)

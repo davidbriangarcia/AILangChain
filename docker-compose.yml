@@ -8,7 +8,8 @@ services:
     depends_on:
       - qdrant
       - postgres
-      - ollama-general
+      - ollama-chat
+      - ollama-embeddings
     env_file:
       - .env
   qdrant:
@@ -33,14 +34,25 @@ services:
       - "5678:5678"
     volumes:
       - ./data/n8n_data:/home/node/.n8n
-  ollama-general:
+  ollama-chat:
     build:
       context: .
-      dockerfile: Dockerfile.ollama-general
+      dockerfile: Dockerfile.ollama-chat
     entrypoint: /bin/bash
-    command: /app/start-ollama-general.sh
+    command: /app/start-ollama-chat.sh
     ports:
       - "11434:11434"
     volumes:
-      - ./start-ollama-general.sh:/app/start-ollama-general.sh
-      - ./data/ollama_data:/root/.ollama
+      - ./start-ollama-chat.sh:/app/start-ollama-chat.sh
+      - ./data/ollama_chat_data:/root/.ollama
+  ollama-embeddings:
+    build:
+      context: .
+      dockerfile: Dockerfile.ollama-embeddings
+    entrypoint: /bin/bash
+    command: /app/start-ollama-embeddings.sh
+    ports:
+      - "11435:11434" # Use a different port for embeddings
+    volumes:
+      - ./start-ollama-embeddings.sh:/app/start-ollama-embeddings.sh
+      - ./data/ollama_embeddings_data:/root/.ollama
